@@ -1,16 +1,17 @@
 package com.training.apitraining.config;
 
 import lombok.Getter;
-import org.springframework.beans.factory.annotation.Value;
+import lombok.Setter;
+import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
 @Getter
+@Setter
 @Component
+@ConfigurationProperties(prefix = "security.api-keys")
 public class ApiKeyProperties {
 
-    @Value("${ADMIN_API_KEY}")
     private String admin;
-
-    @Value("${USER_API_KEY}")
     private String user;
+
 }
