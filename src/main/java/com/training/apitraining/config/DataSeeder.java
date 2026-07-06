@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.env.Environment;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -26,6 +27,8 @@ public class DataSeeder {
     private final CustomerRepository customerRepository;
     private final CustomerOrderRepository orderRepository;
     private final OrderItemRepository orderItemRepository;
+    private final Environment env;
+    private final ApiKeyProperties apiKeyProperties;
 
     @Bean
     CommandLineRunner initData() {
@@ -139,6 +142,11 @@ public class DataSeeder {
             System.out.println("Orders    : 500");
             System.out.println("OrderItems: " + items.size());
             System.out.println("=================================");
+            System.out.println("ENV_ADMIN=" + env.getProperty("ADMIN_API_KEY"));
+            System.out.println("ENV_USER=" + env.getProperty("USER_API_KEY"));
+
+            System.out.println("PROP_ADMIN=" + apiKeyProperties.getAdmin());
+            System.out.println("PROP_USER=" + apiKeyProperties.getUser());
         };
     }
 }

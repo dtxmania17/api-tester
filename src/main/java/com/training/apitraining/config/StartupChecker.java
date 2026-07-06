@@ -18,11 +18,11 @@ public class StartupChecker implements CommandLineRunner {
     @Override
     public void run(String... args) {
 
-        System.out.println("ENV_ADMIN=" + env.getProperty("ADMIN_API_KEY"));
-        System.out.println("ENV_USER=" + env.getProperty("USER_API_KEY"));
-
-        System.out.println("PROP_ADMIN=" + apiKeyProperties.getAdmin());
-        System.out.println("PROP_USER=" + apiKeyProperties.getUser());
+//        System.out.println("ENV_ADMIN=" + env.getProperty("ADMIN_API_KEY"));
+//        System.out.println("ENV_USER=" + env.getProperty("USER_API_KEY"));
+//
+//        System.out.println("PROP_ADMIN=" + apiKeyProperties.getAdmin());
+//        System.out.println("PROP_USER=" + apiKeyProperties.getUser());
 
     }
 }
