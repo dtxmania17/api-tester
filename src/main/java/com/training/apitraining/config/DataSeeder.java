@@ -35,6 +35,11 @@ public class DataSeeder {
 
         return args -> {
 
+            System.out.println("ENV_ADMIN=" + env.getProperty("ADMIN_API_KEY"));
+            System.out.println("ENV_USER=" + env.getProperty("USER_API_KEY"));
+
+            System.out.println("PROP_ADMIN=" + apiKeyProperties.getAdmin());
+            System.out.println("PROP_USER=" + apiKeyProperties.getUser());
             if (productRepository.count() > 0) {
                 return;
             }
@@ -142,11 +147,6 @@ public class DataSeeder {
             System.out.println("Orders    : 500");
             System.out.println("OrderItems: " + items.size());
             System.out.println("=================================");
-            System.out.println("ENV_ADMIN=" + env.getProperty("ADMIN_API_KEY"));
-            System.out.println("ENV_USER=" + env.getProperty("USER_API_KEY"));
-
-            System.out.println("PROP_ADMIN=" + apiKeyProperties.getAdmin());
-            System.out.println("PROP_USER=" + apiKeyProperties.getUser());
         };
     }
 }
